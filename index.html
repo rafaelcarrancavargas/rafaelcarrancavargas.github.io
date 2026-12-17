@@ -630,6 +630,7 @@ void main(){
     }).catch(() => {});
 
   if (PLANES_URL) {
+    const STALE = 300000;
     const poll = () => {
       if (document.hidden) return;
       fetch(PLANES_URL).then(r => r.json()).then(list => {
@@ -638,9 +639,10 @@ void main(){
         for (const p of list) {
           if (!p.hex || !Number.isFinite(p.lat) || !Number.isFinite(p.lon) || !Number.isFinite(p.altFt)) continue;
           const at = Number.isFinite(p.now) ? p.now - 1000 * (+p.seenPos || 0) : wall, rep = {...p, gs: +p.gs || 0, track: +p.track || 0}, s = planes.by.get(p.hex);
+          if (wall - at > STALE) continue;
           seen.add(p.hex);
           if (s && at <= s.at) { s.gone = false; continue; }
-          const repT = t - Math.min(30000, Math.max(0, wall - at));
+          const repT = t - Math.min(STALE, Math.max(0, wall - at));
           if (s) Object.assign(s, {rep, repT, at, gone: false});
           else { const [lat, lon] = ahead(rep, (t - repT) / 1000); planes.by.set(p.hex, {rep, repT, at, lat, lon, altFt: rep.altFt, track: rep.track, gs: rep.gs, a: 0, gone: false, f: seed(String(p.hex)), g: seed(p.hex + 'strobe')}); }
         }
