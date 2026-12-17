@@ -338,6 +338,7 @@ void main(){
   const veil = o => (1 - .97 * o.cover) * (1 - o.fog) * (1 - .8 * Math.max(o.rain, o.snow));
   const clearSky = o => o.starV * veil(o);
   const planes = {ok: false, live: false, by: new Map(), t: performance.now()}, hits = [];
+  let inView = 0;
   const SPR = {m: null, img: {}}, hz = document.createElement('canvas'), hx = hz.getContext('2d'), sprites = document.createElement('script');
   sprites.src = 'assets/planes/manifest.js';
   sprites.onload = () => { const m = window.PLANE_SPRITES; for (const v of Object.values(m.kinds)) for (const f of [v.day, v.night]) SPR.img[f] = Object.assign(new Image(), {src: 'assets/planes/' + f}); SPR.m = m; };
@@ -381,7 +382,7 @@ void main(){
     const now = performance.now(), dt = Math.min(.25, Math.max(0, (now - planes.t) / 1000));
     planes.t = now;
     for (const [hex, s] of planes.by) { steer(s, now, dt); if (s.gone && s.a <= 0) planes.by.delete(hex); }
-    if (!planes.live || !planes.by.size) return;
+    if (!planes.live || !planes.by.size) { inView = 0; return; }
     const W = sc.width, H = sc.height, k = window.devicePixelRatio || 1, M = SPR.m, dark = Math.max(o.starV, .6 * o.mode);
     const da = (1 - o.mode) * (.7 + .2 * veil(o)), over = o.cover > .7 || o.fog > .5 || Math.max(o.rain, o.snow) > .3, cc = cl((o.cover - .45) / .35);
     const pad = 12 * k;
@@ -469,6 +470,7 @@ void main(){
       hits.push({id: 'p' + p.hex, kind: 'plane', x: x / k, y: y / k, p, mi: c.mi, r: Math.max(c.span / 2 / k, 3), vis: vis * (1 - .6 * c.haze)});
       if (log) log.push({x: Math.round(x / k), y: Math.round(y / k), flight: p.flight || p.hex, type: p.type || '', kind: c.kind, mi: +c.mi.toFixed(2), spanDeg: +((SMALL[c.kind] ? SMALL[c.kind][0] : K ? K.span : 36) / (c.mi * 1609.34) / rad).toFixed(4), spanPx: +ext.toFixed(2), areaPx: +area.toFixed(3), sprite: !!big, vis: +vis.toFixed(2)});
     }
+    inView = kept.length;
     if (log) { planelog.t = now; window.__planelog = {hfov: fov(), width: innerWidth, received: planes.by.size, cand: cand.length, drawn: kept.length, rows: log}; console.log('planelog', JSON.stringify(window.__planelog)); }
   };
   const card = document.getElementById('skycard'), say = document.getElementById('skysay');
@@ -529,7 +531,8 @@ void main(){
       const forced = q !== null, at = forced ? hhmm(+q) : '', night = cur ? cur.mode > .5 : false, hid = !cur || cur.starV < .05 ? (night ? 'the twilight' : 'daylight') : clearSky(cur) < .05 ? 'cloud' : '';
       line('ex-sky', `A drawing of the sky ${hid ? '' : 'and stars '}over New York City ${forced ? `at ${at}` : 'right now'}, seen from Brooklyn toward Manhattan.`);
       line('ex-stars', '');
-      line('ex-flights', forced ? '' : `The ${night ? (reduce ? 'small lights' : 'blinking lights') : 'small dark planes'} are real flights right now. ${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Hover or tap'} one for its callsign and route.`);
+      const dots = night ? (reduce ? 'small lights' : 'blinking lights') : 'small planes', touch = matchMedia('(pointer: coarse)').matches;
+      line('ex-flights', forced ? '' : inView ? `The ${dots} are live flights over New York. ${touch ? 'Tap' : 'Hover over'} one to see which flight it is.` : 'Live flights show up here as they pass over New York. None are in view right now.');
     }
     explain.hidden = !on; ask.setAttribute('aria-expanded', String(on));
   };
