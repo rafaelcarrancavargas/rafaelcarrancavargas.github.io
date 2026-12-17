@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rafael Carranca Vargas</title>
-<meta name="description" content="I design products and build them myself.">
+<meta name="description" content="Design Engineer taking AI-first products from idea to launch.">
 <meta property="og:title" content="Rafael Carranca Vargas">
-<meta property="og:description" content="I design products and build them myself.">
+<meta property="og:description" content="Design Engineer taking AI-first products from idea to launch.">
 <meta name="theme-color" content="#B6BEC7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2311161C'/%3E%3Ccircle cx='8' cy='11' r='3' fill='%23E9A441'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
@@ -24,7 +24,6 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 html{background:var(--ground)}
 html.ready{transition:background-color 2s}
 #sky,#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
-.top,.view,.bottom{text-shadow:0 0 18px var(--ground),0 0 3px var(--ground)}
 body{margin:0;height:100svh;display:flex;flex-direction:column;color:var(--ink);background:transparent;font:400 17px/1.6 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .ready body{transition:color 2s ease}
 a{color:inherit}
@@ -35,18 +34,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lamp);outline-offse
 .top a{text-decoration:none;text-underline-offset:.3em}
 .top a:hover{color:var(--ink)}
 .links{display:flex;gap:clamp(16px,2vw,28px)}
-.bottom{padding:clamp(14px,3svh,22px) var(--m) calc(clamp(16px,3.6svh,26px) + env(safe-area-inset-bottom));font-size:15px;color:var(--soft)}
+.bottom{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(16px,2vw,28px);padding:clamp(14px,3svh,22px) var(--m) calc(clamp(16px,3.6svh,26px) + env(safe-area-inset-bottom));font-size:15px;color:var(--soft)}
 .bottom a{text-decoration:none;display:inline-flex;align-items:center;gap:.45em;min-height:24px} .bottom a:hover{color:var(--ink)}
 .bottom svg{width:.95em;height:.95em;flex:none}
 
 main{flex:1;min-height:0}
 .view{height:100%;padding:clamp(8px,6svh,90px) var(--m) 0;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-content:start}
 .view[hidden]{display:none}
-h1{grid-column:1/9;margin:0;font:300 clamp(44px,min(7.4vw,12svh),136px)/.94 Newsreader;font-optical-sizing:auto;letter-spacing:-.03em}
+h1{grid-column:1/9;margin:0;font:300 clamp(30px,min(6.4vw,12svh),136px)/1.02 Newsreader;font-optical-sizing:auto;letter-spacing:-.02em;white-space:nowrap}
+h2{grid-column:1/-1;margin:0 0 clamp(14px,3svh,28px);font:300 clamp(36px,min(4.6vw,8svh),72px)/1 Newsreader;letter-spacing:-.02em}
+.out{text-decoration:underline 1px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.out:hover{text-decoration-color:var(--lamp)}
 .now{grid-column:1/10;margin:clamp(18px,4svh,34px) 0 0;font-size:15px;color:var(--soft)}
+.ask{font:inherit;color:var(--soft);background:none;border:0;padding:0;min-height:24px;cursor:pointer}
+.ask:hover,.ask[aria-expanded="true"]{color:var(--ink)}
+.ask-wrap{margin-left:auto}
+.explain{position:absolute;right:var(--m);bottom:100%;width:min(46ch,calc(100vw - 2 * var(--m)));text-align:left;animation:rise .35s cubic-bezier(0.16,1,0.3,1)}
+.explain[hidden]{display:none}
+.explain p{margin:0 0 4px;font-size:14px;line-height:1.45;color:var(--soft)}
+@media (min-width:900px){.explain{width:max-content;max-width:calc(100vw - 2 * var(--m))} .explain p{white-space:nowrap}}
+@keyframes rise{from{opacity:0;transform:translateY(-4px)}}
 .now b{font:400 1.16em/1 Newsreader;font-optical-sizing:auto;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.01em}
 
 .view p{max-width:56ch;color:var(--soft);margin:0 0 12px}
+
+
 
 
 @media (max-width:820px){
@@ -54,11 +66,11 @@ h1{grid-column:1/9;margin:0;font:300 clamp(44px,min(7.4vw,12svh),136px)/.94 News
   .now{margin-top:clamp(18px,3.4svh,30px)}
 }
 .tune{position:fixed;right:16px;top:50%;z-index:9;padding:8px 12px;border:0;border-radius:8px;background:rgba(11,15,23,.8);color:#E1E6ED;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
-.skycard{position:fixed;left:0;top:0;z-index:5;max-width:min(240px,calc(100vw - 24px));color:var(--soft);font-size:13px;line-height:1.4;text-shadow:0 0 6px var(--ground),0 0 2px var(--ground);pointer-events:none;will-change:translate,scale,opacity}
+.skycard{position:fixed;left:0;top:0;z-index:5;max-width:min(240px,calc(100vw - 24px));color:var(--soft);font-size:12px;font-weight:350;line-height:1.5;pointer-events:none;will-change:translate,scale,opacity}
 .skycard[hidden]{display:none}
-.skycard b{display:block;margin-bottom:1px;font:400 17px/1.2 Newsreader;font-optical-sizing:auto;font-variant-numeric:lining-nums;color:var(--ink)}
+.skycard b{display:block;margin-bottom:1px;font:300 16px/1.2 Newsreader;font-optical-sizing:auto;font-variant-numeric:lining-nums;color:color-mix(in srgb,var(--ink) 97%,transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){ html,body,.view,.skycard{transition:none!important} }
+@media (prefers-reduced-motion:reduce){ html,body,.day button::before,.view,.skycard{transition:none!important} .explain{animation:none!important} }
 </style>
 </head>
 <body>
@@ -71,11 +83,11 @@ h1{grid-column:1/9;margin:0;font:300 clamp(44px,min(7.4vw,12svh),136px)/.94 News
 </header>
 <main>
   <section class="view" data-view="home" aria-labelledby="home-h">
-    <h1 id="home-h" tabindex="-1">I design products and build them myself.</h1>
+    <h1 id="home-h" tabindex="-1">Design Engineer<br> taking AI-<span style="letter-spacing:.06em">f</span>irst products<br> from idea to launch.</h1>
     <p class="now"><span id="now"></span></p>
   </section>
 </main>
-<footer class="bottom"><nav class="links" aria-label="Elsewhere"><a href="https://github.com/rafaelcarrancavargas"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a href="https://www.linkedin.com/in/rafaelcarrancavargas/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="em" href="#"><svg viewBox="1.57 1.57 20.86 20.86" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2zM3.3 6.6 12 12.7l8.7-6.1v2.2L12 14.9 3.3 8.8z"/></svg>Email</a></nav></footer>
+<footer class="bottom"><nav class="links" aria-label="Elsewhere"><a href="https://github.com/rafaelcarrancavargas"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a href="https://www.linkedin.com/in/rafaelcarrancavargas/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="em" href="#"><svg viewBox="1.57 1.57 20.86 20.86" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2zM3.3 6.6 12 12.7l8.7-6.1v2.2L12 14.9 3.3 8.8z"/></svg>Email</a></nav><div class="ask-wrap"><div class="explain" id="explain" hidden><p id="ex-sky"></p><p id="ex-stars"></p><p id="ex-flights"></p></div><button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="explain">What am I looking at?</button></div></footer>
 <script id="frag" type="x-shader/x-fragment">
 precision highp float;
 uniform vec2 R; uniform float T;
@@ -130,7 +142,7 @@ void main(){
 (() => {
   const LAT = 40.6, LON = -73.9, TZ = 'America/New_York', rad = Math.PI / 180;
   const EYE_ASL = 45, HZ = 0, CITY = [310, 360];
-  const PLANES_URL = 'https://sky-planes.rafael-vargas.workers.dev';
+  const LIVE_PLANES = 'https://sky-planes.rafael-vargas.workers.dev', PLANES_URL = LIVE_PLANES;
   document.querySelectorAll('.em').forEach(a => a.href = 'mailto:' + ['hello', 'rafaelcv.dev'].join('@'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const params = new URLSearchParams(location.search), q = params.get('h');
@@ -169,7 +181,7 @@ void main(){
   const onScreen = o => { const xy = o.alt > 0 && view(o.az, o.alt); return xy && xy[0] > .02 && xy[0] < .98 && xy[1] < .98 ? xy : null; };
   const skyAt = d => {
     const n = days(d), arr = new Float32Array(144), up = [];
-    STARS.forEach(([name, ra, dec, mag]) => { const xy = onScreen(altAz(ra * rad, dec * rad, n)); if (xy && up.length < 48) { arr.set([xy[0], xy[1], Math.max(.22, Math.min(1, 1 - (mag + 1.5) / 5))], up.length * 3); up.push(name); } });
+    STARS.forEach(([name, ra, dec, mag]) => { const xy = mag <= 2 && onScreen(altAz(ra * rad, dec * rad, n)); if (xy && up.length < 48) { arr.set([xy[0], xy[1], Math.max(0, Math.min(1, (2.2 - mag) / 3.66))], up.length * 3); up.push(name); } });
     const m = moonPos(d), mxy = m.alt > 0 ? view(m.az, m.alt) : null;
     const mVis = mxy && mxy[0] > -.05 && mxy[0] < 1.05 && mxy[1] < 1.05;
     const mr = Math.max(.008, focal() * innerWidth / innerHeight * Math.tan(.26 * rad));
@@ -179,10 +191,10 @@ void main(){
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const cl = x => Math.max(0, Math.min(1, x));
   const C = Object.fromEntries(Object.entries({
-    zenClear:'#8EAACB', horClear:'#CAD6E1', horLow:'#DCD3C8', zenOver:'#A6AFB9', horOver:'#C4CAD0',
+    zenClear:'#8EAACB', horClear:'#D6D9D3', horLow:'#E0D7C2', zenOver:'#A6AFB9', horOver:'#C4CAD0',
     litClear:'#E6EAEE', litOver:'#CDD2D8', shClear:'#AEB8C4', shOver:'#9EA7B1',
-    zenDusk:'#1E2944', zenNight:'#05070B', horDusk:'#4A3446', horNight:'#0C111B',
-    litNight:'#3E2C22', litNightClear:'#151922', shNight:'#0B0E14', glow:'#F2B65A', city:'#7A4521'
+    zenCivil:'#4A6188', horCivil:'#8E5F58', zenDusk:'#1E2944', zenNight:'#05070B', horDusk:'#4A3446', horNight:'#0C111B',
+    litNight:'#33303A', litNightClear:'#151922', shNight:'#0B0E14', glow:'#F2B65A', city:'#5F5060'
   }).map(([k, v]) => [k, rgb(v)]));
 
   const RAIN = {51:.35,53:.5,55:.65,56:.45,57:.65,61:.55,63:.8,65:1,66:.6,67:.9,80:.55,81:.8,82:1,95:.9,96:1,99:1};
@@ -191,23 +203,19 @@ void main(){
     const rain = RAIN[code] || 0, snow = SNOW[code] || 0;
     const c = cl(Math.max(cloud, rain || snow ? .85 : 0)), fog = (code === 45 || code === 48) ? 1 : 0;
     const d = (az - aim() + 540) % 360 - 180, v = view(az, alt), sun = v && Math.abs(d) < 60 ? v : [d < 0 ? -.35 : 1.35, HZ + Math.tan(alt * rad) * focal() * innerWidth / innerHeight];
-    if (alt >= -.5) {
-      const low = cl(1 - alt / 14);
-      return {mode: 0, sun, cover: c, fog, rain, snow,
-        zen: mix(C.zenClear, C.zenOver, c), hor: mix(mix(C.horClear, C.horLow, low * (1 - c)), C.horOver, c),
-        cLit: mix(C.litClear, C.litOver, c), cShade: mix(C.shClear, C.shOver, c),
-        glowC: C.glow, glowS: (.18 + .5 * low) * (1 - .8 * c), cityC: C.city, cityS: 0, starV: 0};
-    }
-    const t = cl((-alt - .5) / 12);
-    return {mode: 1, sun, cover: c, fog, rain, snow,
-      zen: mix(C.zenDusk, C.zenNight, t), hor: mix(C.horDusk, C.horNight, t),
-      cLit: mix(C.litNightClear, C.litNight, c), cShade: C.shNight,
-      glowC: C.glow, glowS: cl(1 + alt / 9) * (1 - .6 * c) * .5, cityC: C.city, cityS: cl((-alt - .5) / 6) * (.85 - .2 * c), starV: cl((-alt - 7) / 7)};
+    const low = cl(1 - alt / 14), ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const ramp = (...s) => { for (let i = 1; i < s.length; i++) if (alt >= s[i][0]) return mix(s[i][1], s[i - 1][1], ss(s[i][0], s[i - 1][0], alt)); return s[s.length - 1][1]; };
+    const q = ss(0, -9, alt);
+    return {mode: .4 * ss(2, -3.5, alt) + .38 * ss(-3.5, -4.5, alt) + .22 * ss(-4.5, -11, alt), sun, cover: c, fog, rain, snow,
+      zen: ramp([0, mix(C.zenClear, C.zenOver, c)], [-4, C.zenCivil], [-8, C.zenDusk], [-12, C.zenNight]),
+      hor: ramp([0, mix(mix(C.horClear, C.horLow, low * (1 - c)), C.horOver, c)], [-4, C.horCivil], [-8, C.horDusk], [-12, C.horNight]),
+      cLit: mix(mix(C.litClear, C.litOver, c), mix(C.litNightClear, C.litNight, c), q), cShade: mix(mix(C.shClear, C.shOver, c), C.shNight, q),
+      glowC: C.glow, glowS: mix([(.18 + .5 * low) * (1 - .8 * c)], [cl(1 + alt / 9) * (1 - .6 * c) * .34], ss(0, -3, alt))[0], cityC: C.city, cityS: ss(-2, -9, alt) * (.85 - .2 * c), starV: cl((-alt - 7) / 7)};
   };
 
   const nyParts = d => Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(d).map(p => [p.type, p.value]));
   const fmt = d => new Intl.DateTimeFormat('en-US', {timeZone: TZ, hour: 'numeric', minute: '2-digit'}).format(d);
-  const hhmm = hf => { const m = Math.floor(((hf % 24) + 24) % 24 * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+  const hhmm = hf => { const m = Math.floor(((hf % 24) + 24) % 24 * 60); const h = Math.floor(m / 60), mm = m % 60; return `${h % 12 || 12}${mm ? `:${String(mm).padStart(2, '0')}` : ''} ${h < 12 ? 'AM' : 'PM'}`; };
   const real = new Date(), p = nyParts(real);
   const offsetMs = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(real / 6e4) * 6e4;
   const atTime = hf => new Date(Date.UTC(+p.year, +p.month - 1, +p.day, 0, Math.round(hf * 60)) - offsetMs);
@@ -301,20 +309,25 @@ void main(){
       }
     }
   };
+  const hush = () => { const out = []; for (const e of document.querySelectorAll('.top a, .links a, .view:not([hidden]) .now, .ask, #explain:not([hidden]) p')) { const r = document.createRange(); r.selectNodeContents(e); for (const b of r.getClientRects()) if (b.width) out.push(b); } return out; };
+  const hushed = (rs, x, y) => rs.some(b => x > b.left - 6 && x < b.right + 6 && y > b.top - 6 && y < b.bottom + 6);
   const drawStars = time => {
     const W = sc.width, H = sc.height, k = window.devicePixelRatio || 1;
     sx.clearRect(0, 0, W, H);
     if (!sky || !cur) return;
     sx.globalAlpha = .45 + .55 * cur.mode; sx.fillStyle = grain; sx.fillRect(0, 0, W, H);
-    const a = clearSky(cur);
+    const a = clearSky(cur), rs = hush();
+    let gone = 0;
     if (a >= .01) for (let i = 0; i < sky.up.length; i++) {
       const x = sky.stars[i * 3] * W, y = (1 - sky.stars[i * 3 + 1]) * H, z = sky.stars[i * 3 + 2];
+      if (hushed(rs, x / k, y / k)) { gone++; continue; }
       const tw = .8 + .2 * Math.sin(time * 2.1 + i * 7.3);
-      sx.globalAlpha = a * tw * (.35 + .65 * z);
+      sx.globalAlpha = a * tw * (.14 + .86 * z);
       sx.fillStyle = '#EEF2FA';
       sx.beginPath(); sx.arc(x, y, (.55 + .75 * z) * k, 0, 7); sx.fill();
       if (z > .6) { sx.globalAlpha *= .18; sx.beginPath(); sx.arc(x, y, (1.6 + 1.6 * z) * k, 0, 7); sx.fill(); }
     }
+    if (sc.dataset.hushed !== String(gone)) sc.dataset.hushed = gone;
     drawPlanes(time, cur);
     drawRain(time, cur);
     drawSnow(time, cur);
@@ -325,7 +338,17 @@ void main(){
   const veil = o => (1 - .97 * o.cover) * (1 - o.fog) * (1 - .8 * Math.max(o.rain, o.snow));
   const clearSky = o => o.starV * veil(o);
   const planes = {ok: false, live: false, by: new Map(), t: performance.now()}, hits = [];
-  const planeAlpha = o => { const dark = Math.max(o.starV, .6 * o.mode), v = veil(o); return [v * (reduce ? .8 * dark : Math.max(dark, .4)), v * dark]; };
+  const SPR = {m: null, img: {}}, hz = document.createElement('canvas'), hx = hz.getContext('2d'), sprites = document.createElement('script');
+  sprites.src = 'assets/planes/manifest.js';
+  sprites.onload = () => { const m = window.PLANE_SPRITES; for (const v of Object.values(m.kinds)) for (const f of [v.day, v.night]) SPR.img[f] = Object.assign(new Image(), {src: 'assets/planes/' + f}); SPR.m = m; };
+  document.head.appendChild(sprites);
+  const KINDS = [[/^(R22|R44|R66|B06|B407|B429|B412|AS5[05]|AS65|EC[2-5][05]|H1[2-6][05]|S76|S92|A1[0-6]9|AW09|MD52)$/, 'heli'], [/^(C15[02]|C172|C182|C206|C210|P28[AR]|PA28|PA3[24]|PA44|SR2[02]|BE3[356]|BE5[58]|M20[PT]|DA4[02]|DA62)$/, 'piston'], [/^(A3[03458].|B7[4678].|MD11)$/, 'wide'], [/^(E1[79].|E75.|E29.|CRJ.)$/, 'regional'], [/^(DH8.|AT[47].|PC12)$/, 'turboprop'], [/^(GLF.|GL[57X].|CL[36].|C25.|C5..|C68A|C700|LJ..|FA[5-8].|F2TH|F900|E35L|E55P|E545|E550|PC24)$/, 'bizjet']];
+  const kindOf = t => (KINDS.find(([r]) => r.test(t || '')) || [0, 'narrow'])[1];
+  const SMALL = {heli: [11, 'bizjet'], piston: [11, 'turboprop']};
+  const tilt = p => Number.isFinite(p.vr) && p.gs > 30 ? Math.atan(p.vr / (p.gs * 101.27)) / rad + (p.vr && p.gs < 250 ? 2 : 0) : 0;
+  const enu = (az, el) => [Math.sin(az * rad) * Math.cos(el * rad), Math.cos(az * rad) * Math.cos(el * rad), Math.sin(el * rad)];
+  const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const planelog = params.has('planelog') ? {t: 0} : null;
   const seed = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h / 4294967296; };
   const azel = (lat, lon, ft) => {
     const p1 = LAT * rad, p2 = lat * rad, dl = (lon - LON) * rad;
@@ -338,7 +361,6 @@ void main(){
     return el >= .5 && xy && xy[0] >= 0 && xy[0] <= 1 && xy[1] <= 1 ? [xy[0], xy[1], az] : null;
   };
   const miles = (lat, lon, ft) => { const p1 = LAT * rad, p2 = lat * rad, g = 12742000 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((lon - LON) * rad / 2) ** 2)); return Math.hypot(g, ft * .3048) / 1609.34; };
-  const reach = mi => .5 + 1.5 * Math.min(1, 3 / Math.max(mi, .1)) ** .8;
   const shift = (lat, lon, deg, m) => [lat + m * Math.cos(deg * rad) / 111320, lon + m * Math.sin(deg * rad) / (111320 * Math.cos(lat * rad))];
   const ahead = (p, dt) => shift(p.lat, p.lon, p.track, p.gs * .514444 * dt);
   const turn = (a, b) => ((b - a) % 360 + 540) % 360 - 180;
@@ -352,7 +374,7 @@ void main(){
       s.altFt += (r.altFt - s.altFt) * (1 - Math.exp(-dt / 3));
     }
     [s.lat, s.lon] = ahead(s, dt);
-    s.a = Math.max(0, Math.min(1, s.a + (s.gone ? -dt : dt) / 2));
+    s.a = reduce ? +!s.gone : Math.max(0, Math.min(1, s.a + (s.gone ? -dt : dt) / 2));
   };
   const drawPlanes = (time, o) => {
     hits.length = 0;
@@ -360,42 +382,102 @@ void main(){
     planes.t = now;
     for (const [hex, s] of planes.by) { steer(s, now, dt); if (s.gone && s.a <= 0) planes.by.delete(hex); }
     if (!planes.live || !planes.by.size) return;
-    const [sa, na] = planeAlpha(o), W = sc.width, H = sc.height, k = window.devicePixelRatio || 1;
-    if (sa < .01 && na < .01) return;
-    const pad = 12 * k, rs = [...document.querySelectorAll('.top a, .links, .view:not([hidden]) :is(h1, h2, p, li, figure, .back)')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.bottom > -pad && r.top < innerHeight + pad).map(r => [r.left * k - pad, r.top * k - pad, r.right * k + pad, r.bottom * k + pad]);
-    const dot = (x, y, r, a) => { sx.globalAlpha = a; sx.beginPath(); sx.arc(x, y, r, 0, 7); sx.fill(); };
+    const W = sc.width, H = sc.height, k = window.devicePixelRatio || 1, M = SPR.m, dark = Math.max(o.starV, .6 * o.mode);
+    const da = (1 - o.mode) * (.7 + .2 * veil(o)), over = o.cover > .7 || o.fog > .5 || Math.max(o.rain, o.snow) > .3, cc = cl((o.cover - .45) / .35);
+    const pad = 12 * k;
+    const rs = [...document.querySelectorAll('.top a, .links a, .view:not([hidden]) :is(h1, h2, p, li, figure, .back), .ask, #explain:not([hidden]) p')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.bottom > -pad && r.top < innerHeight + pad).map(r => [r.left * k - pad, r.top * k - pad, r.right * k + pad, r.bottom * k + pad]);
+    const blocked = (x, y, r) => rs.some(b => x + r > b[0] && x - r < b[2] && y + r > b[1] && y - r < b[3]);
+    const sun = sunPos(liveDate()), S = enu(sun.az, sun.alt), shade = (1 - o.cover) * cl(sun.alt / 4), cand = [], bands = new Map(), kept = [];
     for (const s of planes.by.values()) {
+      if (s.a <= 0 || (over && s.altFt > 3000)) continue;
       const xy = project(s.lat, s.lon, s.altFt);
-      if (!xy || s.a <= 0) continue;
-      const x = xy[0] * W, y = (1 - xy[1]) * H, rel = ((xy[2] + 180 - s.track) % 360 + 540) % 360 - 180;
-      if (rs.some(r => x > r[0] && x < r[2] && y > r[1] && y < r[3])) continue;
-      const mi = miles(s.lat, s.lon, s.altFt), n = (reach(mi) - .5) / 1.5, b = s.a * (.55 + .45 * n), core = (.75 + .5 * n) * k, gap = (3 + 7 * n) * k;
-      hits.push({id: 'p' + s.rep.hex, kind: 'plane', x: x / k, y: y / k, p: s.rep, mi, r: gap / k});
-      if (na > .01) {
-        for (const side of [-1, 1]) {
-          const sa2 = rel * side, ease = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }, f = ease((sa2 + 30) / 20) * ease((170 - sa2) / 20);
-          if (f < .01) continue;
-          const tip = view(...azel(...shift(s.lat, s.lon, s.track + side * 90, 200), s.altFt));
-          const dx = tip ? tip[0] * W - x : side, dy = tip ? (1 - tip[1]) * H - y : 0, l = Math.hypot(dx, dy) || 1;
-          sx.fillStyle = side < 0 ? '#FF3B30' : '#2EF07A';
-          dot(x + dx / l * gap, y + dy / l * gap, core * 1.6, na * b * f * .12); dot(x + dx / l * gap, y + dy / l * gap, core * .7, na * b * f);
-        }
-        sx.fillStyle = '#FFFFFF';
-        dot(x, y, core * 3, na * b * .1); dot(x, y, core, na * b * .95);
-      }
-      const per = .7 + .8 * s.g, ph = (time + s.f * per) % per;
-      if (reduce || !(ph < .05 || (ph > .13 && ph < .18))) continue;
-      sx.fillStyle = '#FFFFFF';
-      dot(x, y, core * 3, sa * s.a * .28); dot(x, y, core, sa * s.a);
+      if (!xy) continue;
+      const [az, el] = azel(s.lat, s.lon, s.altFt), mi = miles(s.lat, s.lon, s.altFt), x = xy[0] * W, y = (1 - xy[1]) * H;
+      const p = s.rep, kind = kindOf(p.type), K = M && M.kinds[SMALL[kind] ? SMALL[kind][1] : kind], qv = view(...azel(...shift(s.lat, s.lon, az + 90, 300), s.altFt));
+      const ppm = qv ? Math.hypot(qv[0] * W - x, (1 - qv[1]) * H - y) / 300 : 0, ang = qv ? Math.atan2((1 - qv[1]) * H - y, qv[0] * W - x) : 0, span = (SMALL[kind] ? SMALL[kind][0] : K ? K.span : 36) * ppm, r = Math.max(span / 2, 2 * k);
+      if (blocked(x, y, r)) continue;
+      const haze = .9 * cl(1 - Math.exp(-mi / 16 * (1 + .6 * cl(1 - el / 8))) + (over ? .3 : 0));
+      const dv = da * s.a * (s.altFt > 3000 ? 1 - cc : 1 - .2 * cc), nv = dark * s.a * (over ? .7 : veil(o)) * (1 - .75 * cl(mi / 60)) * cl(el / 4 + .15);
+      if (Math.max(dv, nv) > .05) cand.push({s, p, x, y, az, el, mi, kind, K, ppm, ang, span, r, haze, dv, nv});
     }
+    for (const c of cand.sort((a, b) => a.mi - b.mi)) {
+      const bn = Math.floor(c.y / (H / 10)), low = c.el < 6;
+      if ((bands.get(bn) || 0) >= 3 || kept.some(d => Math.hypot(d.x - c.x, d.y - c.y) < (low && d.el < 6 ? 64 : 24) * k)) continue;
+      bands.set(bn, (bands.get(bn) || 0) + 1); kept.push(c);
+    }
+    const dot = (x, y, r, a) => { sx.globalAlpha = a; sx.beginPath(); sx.arc(x, y, r, 0, 7); sx.fill(); };
+    const ease = v => { v = cl(v); return v * v * (3 - 2 * v); };
+    const sprite = (img, c, F, col, row, sk, tint, sky, a, blur) => {
+      const d = F * sk, n = Math.ceil(d) + 2;
+      hz.width = hz.height = n; hx.imageSmoothingQuality = 'high';
+      hx.drawImage(img, col * F, row * F, F, F, (n - d) / 2, (n - d) / 2, d, d);
+      hx.globalCompositeOperation = 'source-atop';
+      if (tint) { hx.fillStyle = tint; hx.fillRect(0, 0, n, n); }
+      if (sky) { hx.fillStyle = sky; hx.fillRect(0, 0, n, n); }
+      sx.save(); sx.translate(c.x, c.y); sx.rotate(c.ang); sx.globalAlpha = a; if (blur > .05) sx.filter = `blur(${blur.toFixed(2)}px)`;
+      sx.drawImage(hz, -n / 2, -n / 2); sx.restore();
+    };
+    const log = planelog && now - planelog.t > 3000 ? [] : null;
+    for (const c of kept) {
+      const {s, p, x, y, K} = c, F = M ? M.frame : 0, yaw = ((s.track - c.az) % 360 + 360) % 360, pt = tilt(p), rel = ((c.az + 180 - s.track) % 360 + 540) % 360 - 180;
+      const col = K ? Math.round(yaw / M.yawStep) % M.cols : 0, row = M ? M.pitches.reduce((bi, v, i) => Math.abs(v - pt) < Math.abs(M.pitches[bi] - pt) ? i : bi, 0) : 0, fi = row * (M ? M.cols : 0) + col;
+      const sk = K ? c.ppm / K.ppm * (SMALL[c.kind] ? SMALL[c.kind][0] / K.span : 1) : 0, area = K ? K.area[fi] * sk * sk / (k * k) : c.span * c.span * .12 / (k * k), ext = c.span / k, big = K && ext >= 2.5 && c.kind !== 'heli';
+      const skyC = tone(mix(o.hor, o.zen, cl((1 - y / H) * 1.3)), o.mode).map(v => Math.round(v * 255)), V = enu(c.az + 180, -c.el), L = shade * dot3(S, V);
+      let vis = 0;
+      if (c.dv > .01 && s.altFt > 26000 && o.cover < .3 && !o.rain && !o.snow && !o.fog && o.mode < .6) {
+        let prev = null;
+        sx.save(); sx.strokeStyle = '#FFFFFF'; sx.lineCap = 'round';
+        for (let t = .4; t <= 90.4; t += 6) {
+          const b = shift(s.lat, s.lon, s.track + 180, s.gs * .514444 * t), w = shift(b[0], b[1], wx.dir + 180, wx.speed / 3.6 * t), v2 = view(...azel(w[0], w[1], s.altFt));
+          const pt2 = v2 && [v2[0] * W, (1 - v2[1]) * H];
+          if (!pt2 || blocked(pt2[0], pt2[1], k)) { prev = null; continue; }
+          if (prev) { sx.globalAlpha = .5 * c.dv * (1 - t / 97) * (1 - .7 * c.haze) * (1 - cl(c.mi / 30)); sx.lineWidth = Math.max(.5, Math.min(2 * k, c.ppm * (20 + t * .5))); sx.beginPath(); sx.moveTo(...prev); sx.lineTo(...pt2); sx.stroke(); }
+          prev = pt2;
+        }
+        sx.restore();
+      }
+      if (c.dv > .01) {
+        const img = K && SPR.img[K.day];
+        if (big && img && img.complete) {
+          sprite(img, c, F, col, row, sk, L > 0 ? `rgba(255,255,255,${(.35 * L).toFixed(3)})` : `rgba(20,24,30,${(-.45 * L).toFixed(3)})`, `rgba(${skyC},${c.haze.toFixed(3)})`, c.dv, (c.haze - .3) * .9 * k);
+          vis = c.dv;
+          const hv = S.map((v, i) => v + V[i]), g = Math.exp(-(((dot3(hv, enu(s.track, pt)) / (Math.hypot(...hv) || 1)) / .06) ** 2)) * shade * (1 - c.haze);
+          if (g > .05) { sx.fillStyle = '#FFFFFF'; dot(x, y, Math.max(.5 * k, c.span * .04), .8 * g * c.dv); }
+        } else {
+          const base = L > 0 ? mix([92, 99, 110], [165, 171, 179], L) : mix([92, 99, 110], [58, 64, 74], -L), ink = mix(base, skyC, .8 * c.haze).map(Math.round);
+          vis = c.dv * Math.min(1, .3 + ext * ext);
+          sx.fillStyle = `rgb(${ink})`; dot(x, y, .5 * k, vis);
+        }
+      }
+      if (c.nv > .01) {
+        const img = K && SPR.img[K.night], tp = K ? K.tips[fi] : null, cs = Math.cos(c.ang), sn = Math.sin(c.ang);
+        const at = i => { if (!tp) return [x, y]; const dx = (tp[i] - F / 2) * sk, dy = (tp[i + 1] - F / 2) * sk; return [x + dx * cs - dy * sn, y + dx * sn + dy * cs]; };
+        if (big && img && img.complete) sprite(img, c, F, col, row, sk, '', '', .9 * c.nv, 0);
+        for (const side of [-1, 1]) {
+          const f = ease((rel * side + 30) / 20) * ease((170 - rel * side) / 20);
+          if (f < .01) continue;
+          const [lx, ly] = at(side < 0 ? 0 : 2);
+          sx.fillStyle = side < 0 ? '#FF3B30' : '#2EF07A';
+          dot(lx, ly, 1.4 * k, c.nv * f * .15); dot(lx, ly, .6 * k, c.nv * f);
+        }
+        const [tx, ty] = at(4);
+        sx.fillStyle = '#FFFFFF'; dot(tx, ty, .55 * k, .9 * c.nv);
+        const per = .7 + .8 * s.g, ph = (time + s.f * per) % per;
+        if (!reduce && (ph < .05 || (ph > .13 && ph < .18))) for (const i of [0, 2]) { const [lx, ly] = at(i); dot(lx, ly, 2 * k, .25 * c.nv); dot(lx, ly, .7 * k, c.nv); }
+        vis = Math.max(vis, c.nv);
+      }
+      hits.push({id: 'p' + p.hex, kind: 'plane', x: x / k, y: y / k, p, mi: c.mi, r: Math.max(c.span / 2 / k, 3), vis: vis * (1 - .6 * c.haze)});
+      if (log) log.push({x: Math.round(x / k), y: Math.round(y / k), flight: p.flight || p.hex, type: p.type || '', kind: c.kind, mi: +c.mi.toFixed(2), spanDeg: +((SMALL[c.kind] ? SMALL[c.kind][0] : K ? K.span : 36) / (c.mi * 1609.34) / rad).toFixed(4), spanPx: +ext.toFixed(2), areaPx: +area.toFixed(3), sprite: !!big, vis: +vis.toFixed(2)});
+    }
+    if (log) { planelog.t = now; window.__planelog = {hfov: fov(), width: innerWidth, received: planes.by.size, cand: cand.length, drawn: kept.length, rows: log}; console.log('planelog', JSON.stringify(window.__planelog)); }
   };
   const card = document.getElementById('skycard'), say = document.getElementById('skysay');
   let open = null, spot = 0, fading = null;
   const fade = (to, ms, ease) => { const cs = getComputedStyle(card), from = {opacity: +cs.opacity, scale: cs.scale === 'none' ? '1' : cs.scale}; card.getAnimations().forEach(a => a.cancel()); return card.animate([from, to], {duration: ms, easing: ease, fill: 'forwards'}); };
   const targets = () => {
-    const out = [...hits];
+    const out = hits.filter(h => h.vis > .15);
     if (!sky || !cur) return out;
-    if (clearSky(cur) >= .05) sky.up.forEach((n, i) => out.push({id: 's' + n, kind: 'star', name: n, x: sky.stars[i * 3] * innerWidth, y: (1 - sky.stars[i * 3 + 1]) * innerHeight}));
+    if (clearSky(cur) >= .05) { const rs = hush(); sky.up.forEach((n, i) => { const x = sky.stars[i * 3] * innerWidth, y = (1 - sky.stars[i * 3 + 1]) * innerHeight; if (!hushed(rs, x, y)) out.push({id: 's' + n, kind: 'star', name: n, x, y}); }); }
     if (sky.moon[3] && veil(cur) > .1) out.push({id: 'moon', kind: 'moon', x: sky.moon[0] * innerWidth, y: (1 - sky.moon[1]) * innerHeight, r: sky.moon[2] * innerHeight});
     return out;
   };
@@ -411,34 +493,69 @@ void main(){
     const p = t.p;
     return [p.flight || p.hex.toUpperCase(), p.from && p.to ? `${p.from} to ${p.to}` : ''];
   };
-  const shut = () => { if (!open) return; fading = open; open = null; if (reduce) { fading = null; card.hidden = true; return; } fade({opacity: 0, scale: '.96'}, 140, 'ease-in').finished.then(() => { if (!open) { fading = null; card.hidden = true; } }, () => {}); };
+  const shut = () => { if (!open) return; fading = open; open = null; if (reduce) { fading = null; card.hidden = true; return draw(40); } fade({opacity: 0, scale: '.96'}, 140, 'ease-in').finished.then(() => { if (!open) { fading = null; card.hidden = true; } }, () => {}); };
   const pin = () => {
     const id = open ?? fading;
     if (!id) return;
     const t = targets().find(t => t.id === id);
     if (!t) { if (open) shut(); return; }
-    const w = card.offsetWidth, h = card.offsetHeight, gap = 11 + (t.r || 0);
-    const spots = [[t.x + gap, t.y - h / 2], [t.x - gap - w, t.y - h / 2], [t.x - w / 2, t.y - gap - h], [t.x - w / 2, t.y + gap], [t.x + gap, t.y - gap - h], [t.x - gap - w, t.y - gap - h]];
-    const text = [...document.querySelectorAll('.top a, .links a, .view:not([hidden]) :is(h1, h2, p, li, figure, .back)')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0);
-    const clear = ([x, y]) => x >= 12 && y >= 12 && x + w <= innerWidth - 12 && y + h <= innerHeight - 12 && !text.some(r => x < r.right + 8 && x + w > r.left - 8 && y < r.bottom + 8 && y + h > r.top - 8);
-    for (const y of [t.y - h / 2, t.y - gap - h]) spots.push([Math.max(t.x + gap, ...text.filter(r => y < r.bottom + 8 && y + h > r.top - 8).map(r => r.right + 16)), y]);
-    if (!clear(spots[spot] || [])) spot = Math.max(0, spots.findIndex(clear));
-    const [x, y] = spots[spot];
-    const cx = Math.max(12, Math.min(innerWidth - w - 12, x)), cy = Math.max(12, Math.min(innerHeight - h - 12, y));
+    const w = card.offsetWidth, h = card.offsetHeight, gap = (t.kind === 'plane' ? 10 : 8) + (t.r || 0);
+    const ty = t.y - (card.firstElementChild?.offsetHeight || 20) / 2;
+    const spots = [[t.x + gap, ty], [t.x - gap - w, ty], [t.x + gap, t.y - h / 2], [t.x - gap - w, t.y - h / 2], [t.x - w / 2, t.y - gap - h], [t.x - w / 2, t.y + gap], [t.x + gap, t.y - gap - h], [t.x - gap - w, t.y - gap - h]];
+    const text = [...document.querySelectorAll('.top a, .links a, .ask, #explain:not([hidden]) p, .view:not([hidden]) :is(h1, h2, p, li, figure, .back)')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0);
+    const fit = ([x, y]) => [Math.max(12, Math.min(innerWidth - w - 12, x)), Math.max(12, Math.min(innerHeight - h - 12, y))];
+    const hit = s => { const [x, y] = fit(s); return text.reduce((a, r) => a + Math.max(0, Math.min(x + w, r.right + 8) - Math.max(x, r.left - 8)) * Math.max(0, Math.min(y + h, r.bottom + 8) - Math.max(y, r.top - 8)), 0); };
+    for (const y of [t.y - h / 2, t.y - gap - h, t.y + gap]) spots.push([Math.max(t.x + gap, ...text.filter(r => y < r.bottom + 8 && y + h > r.top - 8).map(r => r.right + 16)), y]);
+    for (const r of text) spots.push([t.x - w / 2, r.bottom + 16], [t.x + gap, r.bottom + 16]);
+    const covers = s => { const [x, y] = fit(s); return t.x > x - 4 && t.x < x + w + 4 && t.y > y - 4 && t.y < y + h + 4; };
+    const cost = s => hit(s) + (covers(s) ? 1e6 : 0);
+    if (!spots[spot] || cost(spots[spot]) > 0) spot = spots.reduce((b, s, i) => cost(s) < cost(spots[b]) ? i : b, 0);
+    const [cx, cy] = fit(spots[spot]);
     card.style.translate = `${cx}px ${cy}px`; card.style.transformOrigin = `${t.x - cx}px ${t.y - cy}px`;
   };
   const reveal = t => {
     const [title, body] = text(t);
     card.replaceChildren(Object.assign(document.createElement('b'), {textContent: title}), body);
-    const was = open, cold = card.hidden; open = t.id; fading = null; spot = 0; card.hidden = false; pin(); say.textContent = body ? `${title}. ${body}` : title;
+    const was = open, cold = card.hidden; open = t.id; fading = null; spot = 0; card.hidden = false; reduce ? draw(40) : pin(); say.textContent = body ? `${title}. ${body}` : title;
     if (!reduce && was !== t.id) { if (was || cold) fade({opacity: 0, scale: '.96'}, 0, 'linear'); fade({opacity: 1, scale: '1'}, 180, 'cubic-bezier(0.16,1,0.3,1)'); }
   };
-  const skip = e => e.target.closest('a, button, h1, h2, p, li, figure');
-  document.addEventListener('pointermove', e => { document.body.style.cursor = !skip(e) && near(e.clientX, e.clientY, e.pointerType === 'touch') ? 'pointer' : ''; });
-  document.addEventListener('click', e => { if (skip(e)) return shut(); const t = near(e.clientX, e.clientY, e.pointerType === 'touch' || matchMedia('(pointer: coarse)').matches); t ? reveal(t) : shut(); });
+  const skip = e => e.target.closest('a, button, h1, h2, p, li, figure, .day');
+  let hovered = null;
+
+  const ask = document.getElementById('ask'), explain = document.getElementById('explain'), line = (id, t) => { const e = document.getElementById(id); e.textContent = t; e.hidden = !t; };
+  const toggle = on => {
+    if (on === !explain.hidden) return;
+    if (on) {
+      const forced = q !== null, at = forced ? hhmm(+q) : '', night = cur ? cur.mode > .5 : false, hid = !cur || cur.starV < .05 ? (night ? 'the twilight' : 'daylight') : clearSky(cur) < .05 ? 'cloud' : '';
+      line('ex-sky', `A drawing of the sky ${hid ? '' : 'and stars '}over New York City ${forced ? `at ${at}` : 'right now'}, seen from Brooklyn toward Manhattan.`);
+      line('ex-stars', '');
+      line('ex-flights', forced ? '' : `The ${night ? (reduce ? 'small lights' : 'blinking lights') : 'small dark planes'} are real flights right now. ${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Hover or tap'} one for its callsign and route.`);
+    }
+    explain.hidden = !on; ask.setAttribute('aria-expanded', String(on));
+  };
+  ask.addEventListener('click', () => toggle(explain.hidden));
+  document.addEventListener('click', e => { if (!explain.hidden && !explain.contains(e.target) && !ask.contains(e.target)) toggle(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !explain.hidden) { toggle(false); ask.focus({preventScroll: true}); } });
+  document.addEventListener('pointermove', e => {
+    const t = skip(e) ? null : near(e.clientX, e.clientY, e.pointerType === 'touch');
+    document.body.style.cursor = t ? 'pointer' : '';
+    if (e.pointerType !== 'mouse') return;
+    if (t && t.kind === 'plane' && t.id !== open) { reveal(t); hovered = t.id; }
+    else if (hovered && hovered === open && (!t || t.id !== hovered)) { hovered = null; shut(); }
+  });
+  document.addEventListener('click', e => { hovered = null; if (skip(e)) return shut(); const t = near(e.clientX, e.clientY, e.pointerType === 'touch' || matchMedia('(pointer: coarse)').matches); t ? reveal(t) : shut(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 
-  const ground = o => { const g = mix(o.hor, o.zen, .5).map(x => Math.round(x * 255)); document.documentElement.style.setProperty('--ground', `rgb(${g})`); document.body.classList.toggle('dark', o.mode > .5); };
+  const wl = c => { const l = c.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
+  const ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  const tone = (c, m) => { const l = c.map(v => Math.max(v, .0005) ** 2.2), L = .2126 * l[0] + .7152 * l[1] + .0722 * l[2], d = L < .36 ? l.map(v => v + (1 - v) * (.36 - L) / (1 - L)) : l, n = L > .04 ? l.map(v => v * .04 / L) : l; return d.map((v, i) => (v + (n[i] - v) * m) ** (1 / 2.2)); };
+  const inkFor = (Lg, nom, r, end) => { for (let s = 0; s <= 1.001; s += .05) { const c = nom.map((v, i) => Math.round(v + (end[i] - v) * s)); if (ratio(wl(c), Lg) >= r) return c; } return end; };
+  const ground = o => {
+    const g = tone(mix(o.hor, o.zen, .5), o.mode).map(x => Math.round(x * 255)), s = document.body.style;
+    const lit = tone(o.hor.map((v, i) => v + o.cityS * (.2 + .7 * o.cover) * o.cityC[i] * .8 + o.glowS * .8 * o.glowC[i]), o.mode).map(x => Math.round(x * 255));
+    const Lo = Math.min(wl(g), wl(tone(o.zen, o.mode).map(x => Math.round(x * 255)))), Hi = Math.max(Lo, wl(lit)), light = Lo < .185, Lg = light ? Hi : Lo, end = light ? [255, 255, 255] : [0, 0, 0];
+    document.documentElement.style.setProperty('--ground', `rgb(${g})`); document.body.classList.toggle('dark', light);    const ink = inkFor(Lg, light ? [225, 230, 237] : [17, 22, 28], 6, end), soft = inkFor(Lg, light ? [167, 178, 193] : [43, 51, 61], 5.2, end);
+    s.setProperty('--ink', `rgb(${ink})`); s.setProperty('--soft', `rgb(${soft})`); s.setProperty('--faint', `rgba(${ink},.16)`);  };
   const go = o => { target = o; ground(o); if (!cur || reduce) { cur = o; draw(40); } };
   const loop = t => {
     requestAnimationFrame(loop);
@@ -457,15 +574,38 @@ void main(){
 
   let pinned = null, scrub = null;
   const rest = () => {
-    planes.live = true;
+    planes.live = q === null;
     const hf = liveHour(), d = liveDate(), {o} = stateAt(d, hf, q === null); go(o);
-    now.innerHTML = `It is <b>${q !== null ? hhmm(hf) : fmt(d)}</b> in New York City.`;
+    now.innerHTML = q !== null ? `<b>${hhmm(hf)}</b> in New York today.` : `It is <b>${fmt(d)}</b> in New York City.`;
   };
   const settle = () => { scrub = null; rest(); };
 
-  const unhash = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
-  addEventListener('hashchange', unhash); unhash();
-  size(); addEventListener('resize', () => { size(); if (scrub === null) settle(); draw((performance.now() - t0) / 1000); });
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const views = Object.fromEntries([...document.querySelectorAll('.view')].map(v => [v.dataset.view, v])), tabs = [...document.querySelectorAll('.nav a')];
+  let shown = views.home, gen = 0;
+  const rank = x => x.dataset.view === 'home' ? 0 : x.classList.contains('detail') ? 2 : 1;
+  const kids = x => [...x.children];
+  const still = x => kids(x).forEach(k => k.getAnimations().forEach(a => a.cancel()));
+  const at = k => { const cs = getComputedStyle(k), out = [+cs.opacity, cs.transform === 'none' ? 'none' : cs.transform]; k.getAnimations().forEach(a => a.cancel()); return out; };
+  const route = first => {
+    const key = location.hash.slice(1), v = views[key] || views.home, group = v.classList.contains('detail') ? 'projects' : v.dataset.view;
+    tabs.forEach(a => { const k = a.getAttribute('href').slice(1); if (k === key) a.setAttribute('aria-current', 'page'); else if (k === group) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (v === shown) return;
+    toggle(false);
+    const g = ++gen, dy = rank(v) < rank(shown) ? 1 : -1, land = () => { if (!first) v.querySelector('[tabindex="-1"]').focus({preventScroll: true}); };
+    shown = v;
+    if (reduce || first) { Object.values(views).forEach(x => { still(x); x.hidden = x !== v; }); return land(); }
+    const leaving = Object.values(views).filter(x => x !== v && !x.hidden);
+    Promise.all(leaving.map(x => Promise.all(kids(x).map(k => { const [op, tr] = at(k); return k.animate([{opacity: op, transform: tr}, {opacity: 0, transform: `translateY(${8 * dy}px)`}], {duration: 200 * Math.max(op, .25), easing: 'ease-in', fill: 'forwards'}).finished; })))).then(() => {
+      if (g !== gen) return;
+      leaving.forEach(x => { x.hidden = true; still(x); });
+      const resume = !v.hidden; v.hidden = false; frames(); land();
+      Promise.all(kids(v).map((k, i) => { const [op, tr] = resume ? at(k) : [0, `translateY(${-10 * dy}px)`]; return k.animate([{opacity: op, transform: tr}, {opacity: 1, transform: 'none'}], {duration: 420, delay: resume ? 0 : Math.min(i, 5) * 50, easing: 'cubic-bezier(0.16,1,0.3,1)', fill: 'both'}).finished; })).then(() => { if (g === gen) still(v); }, () => {});
+    }, () => {});
+  };
+  const frames = () => document.querySelectorAll('.view:not([hidden]) .shot').forEach(f => { f.style.visibility = f.clientHeight < 64 ? 'hidden' : ''; });
+  addEventListener('hashchange', () => { route(false); frames(); }); route(true); frames();
+  size(); addEventListener('resize', () => { size(); frames(); if (scrub === null) settle(); draw((performance.now() - t0) / 1000); });
   force(); rest();
   if (params.has('tune')) {
     const WEATHER = [[null, 'Live'], [0, 'Clear'], [2, 'Partly cloudy'], [3, 'Overcast'], [45, 'Fog'], [61, 'Light rain'], [65, 'Heavy rain'], [95, 'Thunderstorm'], [71, 'Light snow'], [73, 'Snow'], [75, 'Heavy snow']];
