@@ -142,7 +142,7 @@ void main(){
 (() => {
   const LAT = 40.6, LON = -73.9, TZ = 'America/New_York', rad = Math.PI / 180;
   const EYE_ASL = 45, HZ = 0, CITY = [310, 360];
-  const LIVE_PLANES = 'https://sky-planes.rafael-vargas.workers.dev', PLANES_URL = LIVE_PLANES;
+  const LIVE_PLANES = 'https://relay-production-279a7829.up.railway.app', PLANES_URL = LIVE_PLANES;
   document.querySelectorAll('.em').forEach(a => a.href = 'mailto:' + ['hello', 'rafaelcv.dev'].join('@'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const params = new URLSearchParams(location.search), q = params.get('h');
